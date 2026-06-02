@@ -91,38 +91,20 @@ def signup():
         session["username"] = request.form.get("username")
         session["email"] = request.form.get("email")
         session["password"] = request.form.get("password")
-        try:
 
+        try:
             cursor.execute(
                 "INSERT INTO users(username,email,password) VALUES(?,?,?)",
-                (
-                    session["username"],
-                    session["email"],
-                    session["password"]
-                )
+                (session["username"], session["email"], session["password"])
             )
-
             conn.commit()
-
         except:
-
             return "Email Already Registered"
 
-        session["otp"] = str(
-            random.randint(100000, 999999)
-        )
-        
+        session["logged_in"] = True
+        return redirect("/dashboard")
 
         
-        send_otp(
-            session["email"],
-            session["otp"]
-        )
-
-        return redirect("/verifyotp")
-
-    return render_template("signup.html")
-
 
 @app.route("/verifyotp", methods=["GET", "POST"])
 def verifyotp():
